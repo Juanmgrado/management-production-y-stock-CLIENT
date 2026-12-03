@@ -70,6 +70,34 @@ export type MovementFilters = {
   limit?: number;
 };
 
+export type AdjustmentListItem = {
+  uuid: string;
+  productUuid: string;
+  adjustedByUuid: string;
+  expectedStock: number;
+  actualStock: number;
+  difference: number;
+  createdAt: string;
+  reason: string;
+  note: string;
+  product: { uuid: string; name: string };
+  adjustedBy: { uuid: string; name: string };
+};
+
+export type AdjustmentFilters = {
+  productUuid?: string;
+  startDate?: string;
+  endDate?: string;
+  page?: number;
+  limit?: number;
+};
+
+export type RegisterAdjustmentInput = {
+  newStock: number;
+  reason?: string;
+  note?: string;
+};
+
 export type ChangePasswordInput = {
   currentPassword: string;
   newPassword: string;

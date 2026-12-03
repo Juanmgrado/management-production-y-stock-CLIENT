@@ -26,9 +26,14 @@ export const Layout = () => {
               Movimientos
             </NavLink>
             {user?.isAdmin && (
-              <NavLink to="/users" className={linkClass}>
-                Usuarios
-              </NavLink>
+              <>
+                <NavLink to="/adjustments" className={linkClass}>
+                  Ajustes
+                </NavLink>
+                <NavLink to="/users" className={linkClass}>
+                  Usuarios
+                </NavLink>
+              </>
             )}
           </div>
           <div className="flex items-center gap-4">
