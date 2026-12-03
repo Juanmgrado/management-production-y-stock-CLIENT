@@ -67,6 +67,12 @@ npm run test:watch   # run tests in watch mode
 npm run preview       # preview the production build locally
 ```
 
+## Deployment
+
+Deployed as a Render Static Site via `render.yaml` (Blueprint): `npm ci && npm run build`, publishes `./dist`, with a SPA rewrite (`/*` → `/index.html`) so client-side routes don't 404 on refresh. `VITE_API_URL` is baked in at build time from the blueprint's `envVars`.
+
+Once deployed, add this site's URL to the API's `CORS_ORIGIN` env var on Render (comma-separated) — otherwise the browser blocks the cookie-based requests.
+
 ## Roles
 
 | Area                        | Regular user | Admin |
