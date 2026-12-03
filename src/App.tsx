@@ -3,6 +3,7 @@ import { Login } from "./components/Login";
 import { Home } from "./components/Home";
 import { Products } from "./components/Products";
 import { Movements } from "./components/Movements";
+import { Adjustments } from "./components/Adjustments";
 import { Users } from "./components/Users";
 import { Account } from "./components/Account";
 import { ProtectedRoute } from "./components/ProtectedRoute";
@@ -21,6 +22,7 @@ function App() {
           <Route path="/account" element={<Account />} />
           <Route element={<AdminRoute />}>
             <Route path="/users" element={<Users />} />
+            <Route path="/adjustments" element={<Adjustments />} />
           </Route>
         </Route>
       </Route>

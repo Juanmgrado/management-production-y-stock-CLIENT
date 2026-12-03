@@ -1,4 +1,5 @@
 import type {
+  AdjustmentFilters,
   MovementFilters,
   ProductFilters,
   UserFilters,
@@ -17,3 +18,7 @@ export const usersListKey = (filters: UserFilters = {}) =>
 export const movementsKey = ["movements"] as const;
 export const movementsListKey = (filters: MovementFilters = {}) =>
   [...movementsKey, filters] as const;
+
+export const adjustmentsKey = ["adjustments"] as const;
+export const adjustmentsListKey = (filters: AdjustmentFilters = {}) =>
+  [...adjustmentsKey, filters] as const;
