@@ -51,6 +51,31 @@ export type Movement = {
   createdAt: string;
 };
 
+export type MovementListItem = {
+  uuid: string;
+  quantity: number;
+  typeMovement: MovementType;
+  note: string;
+  createdAt: string;
+  product: { uuid: string; name: string };
+  user: { name: string } | null;
+};
+
+export type MovementFilters = {
+  productUuid?: string;
+  movementType?: MovementType;
+  startDate?: string;
+  endDate?: string;
+  page?: number;
+  limit?: number;
+};
+
+export type ChangePasswordInput = {
+  currentPassword: string;
+  newPassword: string;
+  repeatNewPassword: string;
+};
+
 export type User = {
   uuid: string;
   name: string;
@@ -63,4 +88,32 @@ export type AuthContextValue = {
   user: User | null;
   isAuthenticated: boolean;
   isLoading: boolean;
+};
+
+export type UserRole = "admin" | "user" | "all";
+export type UserSortBy = "name" | "email";
+
+export type UserFilters = {
+  name?: string;
+  email?: string;
+  role?: UserRole;
+  status?: ProductStatus;
+  sortBy?: UserSortBy;
+  order?: SortOrder;
+  page?: number;
+  limit?: number;
+};
+
+export type CreateUserInput = {
+  name: string;
+  email: string;
+  isAdmin: boolean;
+  password: string;
+  repeatPassword: string;
+};
+
+export type UpdateUserInput = {
+  name?: string;
+  email?: string;
+  isAdmin?: boolean;
 };
