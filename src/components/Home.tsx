@@ -3,8 +3,7 @@ import { useAuth } from "../context/useAuth";
 import { useProducts } from "../hooks/useProducts";
 import { useMovements } from "../hooks/useMovements";
 import { useUsers } from "../hooks/useUsers";
-
-const LOW_STOCK_THRESHOLD = 5;
+import { LOW_STOCK_THRESHOLD } from "../lib/constants";
 
 const StatCard = ({
   label,
