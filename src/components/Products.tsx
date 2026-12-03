@@ -8,7 +8,14 @@ import {
 } from "../hooks/useProducts";
 import { useRegisterMovement } from "../hooks/useMovements";
 import { useAuth } from "../context/useAuth";
+import { LOW_STOCK_THRESHOLD } from "../lib/constants";
 import { ProductFilters } from "./ProductFilters";
+
+const stockBadgeClass = (stock: number) => {
+  if (stock === 0) return "bg-red-100 text-red-700";
+  if (stock <= LOW_STOCK_THRESHOLD) return "bg-amber-100 text-amber-700";
+  return "bg-green-100 text-green-700";
+};
 
 const CreateProductForm = () => {
   const [name, setName] = useState("");
@@ -144,11 +151,9 @@ const ProductRow = ({
         )}
 
         <span
-          className={`rounded-full px-3 py-1 text-sm font-semibold ${
-            product.stock > 0
-              ? "bg-green-100 text-green-700"
-              : "bg-red-100 text-red-700"
-          }`}
+          className={`rounded-full px-3 py-1 text-sm font-semibold ${stockBadgeClass(
+            product.stock,
+          )}`}
         >
           stock: {product.stock}
         </span>
