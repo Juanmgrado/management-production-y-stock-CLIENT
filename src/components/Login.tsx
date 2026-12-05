@@ -43,19 +43,14 @@ export const Login = () => {
   if (isAuthenticated) return <Navigate to="/products" replace />;
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-gray-50 px-4">
+    <div className="relative flex min-h-screen items-center justify-center bg-gray-50 px-4">
+      <LanguageSwitcher className="absolute right-4 top-4 rounded-md border border-gray-300 px-2 py-1.5 text-sm text-gray-700" />
+
       <div className="w-full max-w-sm rounded-lg border border-gray-200 bg-white p-8 shadow-sm">
-        <div className="flex items-start justify-between gap-3">
-          <div>
-            <h1 className="text-2xl font-bold text-gray-900">
-              {t("login.title")}
-            </h1>
-            <p className="mt-1 text-sm text-gray-500">
-              {t("login.subtitle")}
-            </p>
-          </div>
-          <LanguageSwitcher />
-        </div>
+        <h1 className="text-2xl font-bold text-gray-900">
+          {t("login.title")}
+        </h1>
+        <p className="mt-1 text-sm text-gray-500">{t("login.subtitle")}</p>
 
         <form onSubmit={handleSubmit} className="mt-6 flex flex-col gap-4">
           <div className="flex flex-col gap-1">
