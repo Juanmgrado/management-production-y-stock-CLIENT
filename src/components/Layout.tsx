@@ -1,6 +1,7 @@
 import { NavLink, Outlet } from "react-router";
 import { useAuth } from "../context/useAuth";
 import { useLogout } from "../hooks/useLogout";
+import { Avatar } from "./Avatar";
 
 const linkClass = ({ isActive }: { isActive: boolean }) =>
   `px-3 py-2 text-sm font-medium ${
@@ -39,8 +40,9 @@ export const Layout = () => {
           <div className="flex items-center gap-4">
             <NavLink
               to="/account"
-              className="text-sm text-gray-500 hover:text-gray-900"
+              className="flex items-center gap-2 text-sm text-gray-500 hover:text-gray-900"
             >
+              <Avatar user={user} size={24} />
               {user?.email}
             </NavLink>
             <button

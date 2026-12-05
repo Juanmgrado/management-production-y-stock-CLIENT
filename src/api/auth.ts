@@ -1,4 +1,4 @@
-import type { ChangePasswordInput, User } from "../types/types";
+import type { ChangePasswordInput, UpdateAvatarInput, User } from "../types/types";
 import { ApiError, apiFetch } from "./client";
 
 type Credentials = {
@@ -28,6 +28,12 @@ export const logout = () => apiFetch<void>("/auth/logout", { method: "POST" });
 
 export const changePassword = (input: ChangePasswordInput) =>
   apiFetch<void>("/auth/change-password", {
+    method: "PATCH",
+    body: JSON.stringify(input),
+  });
+
+export const updateAvatar = (input: UpdateAvatarInput) =>
+  apiFetch<User>("/auth/avatar", {
     method: "PATCH",
     body: JSON.stringify(input),
   });
