@@ -1,9 +1,59 @@
 import { useState } from "react";
 import { useAuth } from "../context/useAuth";
 import { useChangePassword } from "../hooks/useChangePassword";
+import { useUpdateAvatar } from "../hooks/useUpdateAvatar";
+import { resizeImageToDataUrl } from "../lib/resizeImage";
+import { Avatar } from "./Avatar";
 
 const inputClass =
   "rounded-md border border-gray-300 px-3 py-2 text-sm outline-none focus:border-gray-900 focus:ring-1 focus:ring-gray-900";
+
+const AvatarSection = () => {
+  const { user } = useAuth();
+  const updateAvatar = useUpdateAvatar();
+  const [error, setError] = useState<string | null>(null);
+
+  const handleFileChange = async (
+    event: React.ChangeEvent<HTMLInputElement>,
+  ) => {
+    const file = event.target.files?.[0];
+    event.target.value = "";
+    if (!file) return;
+
+    try {
+      setError(null);
+      const avatarUrl = await resizeImageToDataUrl(file);
+      updateAvatar.mutate({ avatarUrl });
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Error desconocido");
+    }
+  };
+
+  return (
+    <div className="mb-8 flex items-center gap-4 rounded-lg border border-gray-200 bg-white p-4">
+      <Avatar user={user} size={56} />
+      <div>
+        <label className="cursor-pointer text-sm font-medium text-gray-700 hover:text-gray-900">
+          Cambiar foto
+          <input
+            type="file"
+            accept="image/*"
+            onChange={handleFileChange}
+            className="hidden"
+          />
+        </label>
+        {updateAvatar.isPending && (
+          <p className="text-xs text-gray-400">Subiendo...</p>
+        )}
+        {(error ?? updateAvatar.error?.message) && (
+          <p className="text-xs text-red-600">
+            {error ?? updateAvatar.error?.message}
+          </p>
+        )}
+      </div>
+    </div>
+  );
+};
 
 export const Account = () => {
   const { user } = useAuth();
@@ -34,6 +84,8 @@ export const Account = () => {
   return (
     <div className="max-w-md">
       <h1 className="mb-4 text-2xl font-bold text-gray-900">Mi cuenta</h1>
+
+      <AvatarSection />
 
       <dl className="mb-8 divide-y divide-gray-200 rounded-lg border border-gray-200 bg-white text-sm">
         <div className="flex justify-between px-4 py-3">
