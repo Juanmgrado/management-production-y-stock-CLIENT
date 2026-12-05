@@ -48,67 +48,70 @@ export const Layout = () => {
         <div className="mx-auto flex max-w-4xl items-center justify-between px-6 py-3">
           <div className="hidden items-center gap-1 md:flex">{links}</div>
 
-          <button
-            onClick={() => setMenuOpen((open) => !open)}
-            aria-label={menuOpen ? t("nav.closeMenu") : t("nav.openMenu")}
-            aria-expanded={menuOpen}
-            className="rounded-md p-2 text-gray-500 hover:bg-gray-100 md:hidden"
-          >
-            {menuOpen ? (
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                className="h-6 w-6"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-                strokeWidth={2}
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  d="M6 18L18 6M6 6l12 12"
-                />
-              </svg>
-            ) : (
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                className="h-6 w-6"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-                strokeWidth={2}
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  d="M4 6h16M4 12h16M4 18h16"
-                />
-              </svg>
-            )}
-          </button>
-
-          <div className="hidden items-center gap-4 md:flex">
-            <NavLink
-              to="/account"
-              className="flex items-center gap-2 text-sm text-gray-500 hover:text-gray-900"
-            >
-              <Avatar user={user} size={24} />
-              {user?.email}
-            </NavLink>
+          <div className="flex items-center gap-3">
             <LanguageSwitcher />
+
             <button
-              onClick={logout}
-              className="rounded-md border border-gray-300 px-3 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-100"
+              onClick={() => setMenuOpen((open) => !open)}
+              aria-label={menuOpen ? t("nav.closeMenu") : t("nav.openMenu")}
+              aria-expanded={menuOpen}
+              className="rounded-md p-2 text-gray-500 hover:bg-gray-100 md:hidden"
             >
-              {t("nav.logout")}
+              {menuOpen ? (
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  className="h-6 w-6"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  strokeWidth={2}
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    d="M6 18L18 6M6 6l12 12"
+                  />
+                </svg>
+              ) : (
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  className="h-6 w-6"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  strokeWidth={2}
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    d="M4 6h16M4 12h16M4 18h16"
+                  />
+                </svg>
+              )}
             </button>
+
+            <div className="hidden items-center gap-4 md:flex">
+              <NavLink
+                to="/account"
+                className="flex items-center gap-2 text-sm text-gray-500 hover:text-gray-900"
+              >
+                <Avatar user={user} size={24} />
+                {user?.email}
+              </NavLink>
+              <button
+                onClick={logout}
+                className="rounded-md border border-gray-300 px-3 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-100"
+              >
+                {t("nav.logout")}
+              </button>
+            </div>
           </div>
         </div>
 
         {menuOpen && (
           <div className="border-t border-gray-200 px-6 py-3 md:hidden">
             <div className="flex flex-col gap-1">{links}</div>
-            <div className="mt-3 flex items-center justify-between border-t border-gray-200 pt-3">
+            <div className="mt-3 border-t border-gray-200 pt-3">
               <NavLink
                 to="/account"
                 onClick={closeMenu}
@@ -117,7 +120,6 @@ export const Layout = () => {
                 <Avatar user={user} size={24} />
                 {user?.email}
               </NavLink>
-              <LanguageSwitcher />
             </div>
             <button
               onClick={() => {
