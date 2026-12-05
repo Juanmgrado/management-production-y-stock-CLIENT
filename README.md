@@ -69,9 +69,13 @@ npm run preview       # preview the production build locally
 
 ## Deployment
 
-Deployed as a Render Static Site via `render.yaml` (Blueprint): `npm ci && npm run build`, publishes `./dist`, with a SPA rewrite (`/*` → `/index.html`) so client-side routes don't 404 on refresh. `VITE_API_URL` is baked in at build time from the blueprint's `envVars`.
+Deployed as a Render Static Site via `render.yaml` (Blueprint): `npm ci && npm run build`, publishes `./dist`.
 
-Once deployed, add this site's URL to the API's `CORS_ORIGIN` env var on Render (comma-separated) — otherwise the browser blocks the cookie-based requests.
+Two rewrite rules, evaluated in order:
+1. `/api/*` → the deployed API's `/api/*` (a reverse proxy). `VITE_API_URL` is `/api` (relative), so every request the app makes is same-origin from the browser's point of view — Render's edge does the cross-service hop server-side. This matters for auth: the API's cookies are `SameSite=None`, which Safari/iOS blocks for genuinely cross-site requests (login would silently "succeed" but the cookie never lands, so you never get redirected past the login screen). Proxying through the same origin sidesteps that entirely.
+2. `/*` → `/index.html`, the usual SPA fallback so client-side routes don't 404 on refresh.
+
+Since requests now go through this site's own origin, the API's `CORS_ORIGIN` no longer needs this site's URL for the deployed app to work — it's still useful for local dev against the deployed API (`http://localhost:5173`) or if something bypasses the proxy and hits the API directly.
 
 ## Roles
 
