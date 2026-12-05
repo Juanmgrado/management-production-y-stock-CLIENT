@@ -6,8 +6,11 @@ services:
     staticPublishPath: ./dist
     envVars:
       - key: VITE_API_URL
-        value: https://stock-api-hqjp.onrender.com/api
+        value: /api
     routes:
+      - type: rewrite
+        source: /api/*
+        destination: https://stock-api-hqjp.onrender.com/api/*
       - type: rewrite
         source: /*
         destination: /index.html
