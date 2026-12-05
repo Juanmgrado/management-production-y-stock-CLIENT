@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { useAuth } from "../context/useAuth";
 import { useChangePassword } from "../hooks/useChangePassword";
 import { useUpdateAvatar } from "../hooks/useUpdateAvatar";
@@ -8,7 +9,14 @@ import { Avatar } from "./Avatar";
 const inputClass =
   "rounded-md border border-gray-300 px-3 py-2 text-sm outline-none focus:border-gray-900 focus:ring-1 focus:ring-gray-900";
 
+const IMAGE_ERROR_KEYS: Record<string, string> = {
+  "file-read-error": "errors.fileRead",
+  "invalid-image": "errors.invalidImage",
+  "image-processing-error": "errors.imageProcessing",
+};
+
 const AvatarSection = () => {
+  const { t } = useTranslation();
   const { user } = useAuth();
   const updateAvatar = useUpdateAvatar();
   const [error, setError] = useState<string | null>(null);
@@ -25,7 +33,9 @@ const AvatarSection = () => {
       const avatarUrl = await resizeImageToDataUrl(file);
       updateAvatar.mutate({ avatarUrl });
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Error desconocido");
+      const key =
+        err instanceof Error ? IMAGE_ERROR_KEYS[err.message] : undefined;
+      setError(t(key ?? "common.unknownError"));
     }
   };
 
@@ -34,7 +44,7 @@ const AvatarSection = () => {
       <Avatar user={user} size={56} />
       <div>
         <label className="cursor-pointer text-sm font-medium text-gray-700 hover:text-gray-900">
-          Cambiar foto
+          {t("account.changePhoto")}
           <input
             type="file"
             accept="image/*"
@@ -43,7 +53,7 @@ const AvatarSection = () => {
           />
         </label>
         {updateAvatar.isPending && (
-          <p className="text-xs text-gray-400">Subiendo...</p>
+          <p className="text-xs text-gray-400">{t("account.uploading")}</p>
         )}
         {(error ?? updateAvatar.error?.message) && (
           <p className="text-xs text-red-600">
@@ -56,6 +66,7 @@ const AvatarSection = () => {
 };
 
 export const Account = () => {
+  const { t } = useTranslation();
   const { user } = useAuth();
   const changePassword = useChangePassword();
   const empty = {
@@ -83,29 +94,31 @@ export const Account = () => {
 
   return (
     <div className="max-w-md">
-      <h1 className="mb-4 text-2xl font-bold text-gray-900">Mi cuenta</h1>
+      <h1 className="mb-4 text-2xl font-bold text-gray-900">
+        {t("account.title")}
+      </h1>
 
       <AvatarSection />
 
       <dl className="mb-8 divide-y divide-gray-200 rounded-lg border border-gray-200 bg-white text-sm">
         <div className="flex justify-between px-4 py-3">
-          <dt className="text-gray-500">Nombre</dt>
+          <dt className="text-gray-500">{t("account.name")}</dt>
           <dd className="font-medium text-gray-800">{user?.name}</dd>
         </div>
         <div className="flex justify-between px-4 py-3">
-          <dt className="text-gray-500">Email</dt>
+          <dt className="text-gray-500">{t("account.email")}</dt>
           <dd className="font-medium text-gray-800">{user?.email}</dd>
         </div>
         <div className="flex justify-between px-4 py-3">
-          <dt className="text-gray-500">Rol</dt>
+          <dt className="text-gray-500">{t("account.role")}</dt>
           <dd className="font-medium text-gray-800">
-            {user?.isAdmin ? "Administrador" : "Usuario"}
+            {user?.isAdmin ? t("account.roleAdmin") : t("account.roleUser")}
           </dd>
         </div>
       </dl>
 
       <h2 className="mb-3 text-lg font-semibold text-gray-900">
-        Cambiar contraseña
+        {t("account.changePassword")}
       </h2>
       <form
         onSubmit={handleSubmit}
@@ -113,7 +126,7 @@ export const Account = () => {
       >
         <input
           type="password"
-          placeholder="Contraseña actual"
+          placeholder={t("account.currentPassword")}
           value={form.currentPassword}
           onChange={(e) => set("currentPassword", e.target.value)}
           required
@@ -122,7 +135,7 @@ export const Account = () => {
         />
         <input
           type="password"
-          placeholder="Nueva contraseña (mín. 6)"
+          placeholder={t("account.newPassword")}
           value={form.newPassword}
           onChange={(e) => set("newPassword", e.target.value)}
           required
@@ -131,7 +144,7 @@ export const Account = () => {
         />
         <input
           type="password"
-          placeholder="Repetir nueva contraseña"
+          placeholder={t("account.repeatNewPassword")}
           value={form.repeatNewPassword}
           onChange={(e) => set("repeatNewPassword", e.target.value)}
           required
@@ -146,7 +159,7 @@ export const Account = () => {
         )}
         {done && (
           <p className="rounded-md bg-green-50 px-3 py-2 text-sm text-green-700">
-            Contraseña actualizada.
+            {t("account.passwordUpdated")}
           </p>
         )}
 
@@ -155,7 +168,9 @@ export const Account = () => {
           disabled={changePassword.isPending}
           className="mt-1 rounded-md bg-gray-900 px-4 py-2 text-sm font-medium text-white hover:bg-gray-800 disabled:opacity-50"
         >
-          {changePassword.isPending ? "Guardando..." : "Actualizar contraseña"}
+          {changePassword.isPending
+            ? t("account.updating")
+            : t("account.updatePassword")}
         </button>
       </form>
     </div>

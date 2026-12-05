@@ -4,6 +4,7 @@ import {
   useQuery,
   useQueryClient,
 } from "@tanstack/react-query";
+import { useTranslation } from "react-i18next";
 import { getMovements, registerMovement } from "../api/movements";
 import { movementsKey, movementsListKey, productsKey } from "../api/keys";
 import { useToast } from "../context/useToast";
@@ -19,6 +20,7 @@ export const useMovements = (filters: MovementFilters = {}) =>
 export const useRegisterMovement = () => {
   const queryClient = useQueryClient();
   const { addToast } = useToast();
+  const { t } = useTranslation();
   return useMutation({
     mutationFn: (vars: { productUuid: string; input: RegisterMovementInput }) =>
       registerMovement(vars.productUuid, vars.input),
@@ -26,9 +28,11 @@ export const useRegisterMovement = () => {
       queryClient.invalidateQueries({ queryKey: productsKey });
       queryClient.invalidateQueries({ queryKey: movementsKey });
       addToast(
-        vars.input.typeMovement === "IN"
-          ? "Entrada registrada"
-          : "Salida registrada",
+        t(
+          vars.input.typeMovement === "IN"
+            ? "toasts.movementIn"
+            : "toasts.movementOut",
+        ),
       );
     },
   });

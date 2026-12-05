@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import type { MovementFilters as Filters, MovementType } from "../types/types";
 import { useProducts } from "../hooks/useProducts";
 
@@ -9,6 +10,7 @@ export const MovementFilters = ({
 }: {
   onChange: (filters: Filters) => void;
 }) => {
+  const { t } = useTranslation();
   const { data: products } = useProducts({ status: "all", limit: 100 });
   const [productUuid, setProductUuid] = useState("");
   const [type, setType] = useState<MovementType | "">("");
@@ -40,7 +42,7 @@ export const MovementFilters = ({
         onChange={(e) => setProductUuid(e.target.value)}
         className={`${fieldClass} flex-1`}
       >
-        <option value="">Todos los productos</option>
+        <option value="">{t("movementFilters.allProducts")}</option>
         {products?.data.map((product) => (
           <option key={product.uuid} value={product.uuid}>
             {product.name}
@@ -52,12 +54,12 @@ export const MovementFilters = ({
         onChange={(e) => setType(e.target.value as MovementType | "")}
         className={fieldClass}
       >
-        <option value="">Entradas y salidas</option>
-        <option value="IN">Entradas</option>
-        <option value="OUT">Salidas</option>
+        <option value="">{t("movementFilters.allTypes")}</option>
+        <option value="IN">{t("movementFilters.in")}</option>
+        <option value="OUT">{t("movementFilters.out")}</option>
       </select>
       <label className="flex flex-col text-xs text-gray-500">
-        Desde
+        {t("movementFilters.from")}
         <input
           type="date"
           value={startDate}
@@ -66,7 +68,7 @@ export const MovementFilters = ({
         />
       </label>
       <label className="flex flex-col text-xs text-gray-500">
-        Hasta
+        {t("movementFilters.to")}
         <input
           type="date"
           value={endDate}
@@ -78,14 +80,14 @@ export const MovementFilters = ({
         type="submit"
         className="rounded-md border border-gray-300 px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-100"
       >
-        Filtrar
+        {t("common.filter")}
       </button>
       <button
         type="button"
         onClick={clear}
         className="px-3 py-2 text-sm text-gray-500 hover:text-gray-900"
       >
-        Limpiar
+        {t("common.clear")}
       </button>
     </form>
   );
