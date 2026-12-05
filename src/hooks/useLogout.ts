@@ -11,7 +11,7 @@ export const useLogout = () => {
     try {
       await logout();
     } catch {
-      // el server ya no tenía sesión: igual limpiamos del lado del cliente
+      // server already had no session: clear it client-side anyway
     }
     queryClient.setQueryData(authMeKey, null);
     navigate("/");

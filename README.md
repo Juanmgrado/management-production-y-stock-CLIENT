@@ -5,12 +5,14 @@ React/TypeScript frontend for the [Production & Stock Management API](https://gi
 ## Features
 
 - 🔐 **Auth**: login with a "remember session" toggle, automatic token refresh on 401, logout, change-password screen.
-- 👥 **Roles**: admin-only screens (Usuarios, Ajustes) and controls (product create/edit/delete) are hidden and route-guarded for non-admins; self-lockout is prevented in the UI (mirrors the API's own guard).
+- 🙋 **Account**: edit your own profile picture (resized/cropped client-side before upload) — shown as a thumbnail in the navbar next to your email.
+- 👥 **Roles**: admin-only screens (Users, Adjustments) and controls (product create/edit/delete) are hidden and route-guarded for non-admins; self-lockout is prevented in the UI (mirrors the API's own guard).
 - 📦 **Products**: filters (stock range, status, sort), pagination, create/edit/deactivate, color-coded stock badge (out / low / healthy).
 - 🔄 **Stock movements**: register IN/OUT movements per product and browse the full history with filters.
 - 🧮 **Inventory adjustments** (admin): correct a product's stock to a counted value, with reason/note and a history view.
 - 🧑‍💼 **User management** (admin): create, edit, deactivate/reactivate, filter, paginate.
 - 🖥️ **Dashboard**: active products, low-stock count, movements registered, active users (admin).
+- 📱 **Responsive nav**: collapses into a hamburger menu below the `md` breakpoint.
 - 🔔 **UX**: success toasts, confirmation prompts on destructive actions, an error boundary instead of a blank screen on a crash.
 
 ## Tech Stack
@@ -67,6 +69,8 @@ npm run test:watch   # run tests in watch mode
 npm run preview       # preview the production build locally
 ```
 
+A GitHub Actions workflow runs lint, build and the test suite on every push/PR to `main`/`develop`.
+
 ## Deployment
 
 Deployed as a Render Static Site via `render.yaml` (Blueprint): `npm ci && npm run build`, publishes `./dist`.
@@ -89,4 +93,4 @@ Since requests now go through this site's own origin, the API's `CORS_ORIGIN` no
 | User management               | ❌ | ✅ |
 | Change own password / view own account | ✅ | ✅ |
 
-Admins can't deactivate their own account or remove their own admin role from the Usuarios screen — the API rejects it too.
+Admins can't deactivate their own account or remove their own admin role from the Users screen — the API rejects it too.
