@@ -110,6 +110,11 @@ export type User = {
   email: string;
   isAdmin: boolean;
   isActive: boolean;
+  avatarUrl?: string;
+};
+
+export type UpdateAvatarInput = {
+  avatarUrl: string;
 };
 
 export type AuthContextValue = {
