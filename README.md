@@ -13,6 +13,7 @@ React/TypeScript frontend for the [Production & Stock Management API](https://gi
 - 🧑‍💼 **User management** (admin): create, edit, deactivate/reactivate, filter, paginate.
 - 🖥️ **Dashboard**: active products, low-stock count, movements registered, active users (admin).
 - 📱 **Responsive nav**: collapses into a hamburger menu below the `md` breakpoint.
+- 🌐 **i18n**: English and Spanish, switchable at runtime (login screen and navbar) and persisted in `localStorage`; defaults to English.
 - 🔔 **UX**: success toasts, confirmation prompts on destructive actions, an error boundary instead of a blank screen on a crash.
 
 ## Tech Stack
@@ -25,6 +26,7 @@ React/TypeScript frontend for the [Production & Stock Management API](https://gi
 | Routing     | React Router 8                   |
 | Server state| TanStack Query 5                 |
 | Styling     | Tailwind CSS 4                   |
+| i18n        | i18next / react-i18next          |
 | Testing     | Vitest + Testing Library         |
 
 ## Architecture
@@ -38,6 +40,12 @@ components/ screens and the pieces they're built from (filters, rows, forms)
 ```
 
 Session state lives in `AuthProvider`, backed by a `GET /auth/me` query. `ProtectedRoute` gates any route behind a session; `AdminRoute` additionally requires `user.isAdmin`. A 401 from any other request triggers `POST /auth/refresh` once inside `api/client.ts`; if that also fails, the cached session is cleared and the guards redirect to login.
+
+### Internationalization
+
+All user-facing copy goes through `react-i18next`'s `useTranslation()` — no hardcoded strings in components. Translations live in `src/i18n/locales/{en,es}.json`, one flat-ish object keyed by screen (`login.*`, `products.*`, `toasts.*`, ...). To add a string: add the key to **both** files, then `t("namespace.key")` (or `t("namespace.key", { value })` for interpolated values, e.g. `home.greeting` → `"Hi, {{name}}"`).
+
+To add a language: drop a new `locales/<code>.json` with the same keys, register it in `src/i18n/index.ts`'s `resources` and `SUPPORTED_LANGUAGES`, and it shows up in `LanguageSwitcher` automatically.
 
 ## Requirements
 

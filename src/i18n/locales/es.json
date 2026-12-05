@@ -1,0 +1,172 @@
+{
+  "common": {
+    "loading": "Cargando...",
+    "noResults": "Sin resultados",
+    "filter": "Filtrar",
+    "clear": "Limpiar",
+    "previous": "Anterior",
+    "next": "Siguiente",
+    "pageOf": "Página {{page}} de {{totalPages}}",
+    "edit": "Editar",
+    "save": "Guardar",
+    "cancel": "Cancelar",
+    "deactivate": "Desactivar",
+    "reactivate": "Reactivar",
+    "inactive": "Inactivo",
+    "unknownError": "Error desconocido"
+  },
+  "nav": {
+    "home": "Inicio",
+    "products": "Productos",
+    "movements": "Movimientos",
+    "adjustments": "Ajustes",
+    "users": "Usuarios",
+    "logout": "Cerrar sesión",
+    "openMenu": "Abrir menú",
+    "closeMenu": "Cerrar menú"
+  },
+  "login": {
+    "title": "Iniciar sesión",
+    "subtitle": "Gestión de producción y stock",
+    "email": "Email",
+    "password": "Contraseña",
+    "rememberMe": "Recordar sesión",
+    "submit": "Ingresar",
+    "submitting": "Ingresando...",
+    "clear": "Limpiar"
+  },
+  "home": {
+    "greeting": "Hola, {{name}}",
+    "subtitle": "Resumen general",
+    "activeProducts": "Productos activos",
+    "lowStock": "Bajo stock (≤ {{threshold}})",
+    "movementsRegistered": "Movimientos registrados",
+    "activeUsers": "Usuarios activos"
+  },
+  "products": {
+    "title": "Productos",
+    "namePlaceholder": "Nombre (5-30 caracteres)",
+    "stockPlaceholder": "Stock",
+    "add": "Agregar",
+    "confirmDeactivate": "¿Desactivar \"{{name}}\"?",
+    "createdBy": "Creado por {{name}}"
+  },
+  "productFilters": {
+    "minStock": "Stock mín.",
+    "maxStock": "Stock máx.",
+    "active": "Activos",
+    "inactive": "Inactivos",
+    "all": "Todos",
+    "noSort": "Sin orden",
+    "nameAsc": "Nombre (A-Z)",
+    "nameDesc": "Nombre (Z-A)",
+    "stockAsc": "Stock (menor a mayor)",
+    "stockDesc": "Stock (mayor a menor)"
+  },
+  "stock": {
+    "in": "Entrada",
+    "out": "Salida"
+  },
+  "movements": {
+    "title": "Movimientos de stock",
+    "noResults": "Sin movimientos registrados",
+    "quantityUnset": "—"
+  },
+  "movementFilters": {
+    "allProducts": "Todos los productos",
+    "allTypes": "Entradas y salidas",
+    "in": "Entradas",
+    "out": "Salidas",
+    "from": "Desde",
+    "to": "Hasta"
+  },
+  "adjustments": {
+    "title": "Ajustes de inventario",
+    "subtitle": "Corregí el stock al valor real tras un conteo físico.",
+    "chooseProduct": "Elegir producto...",
+    "currentStock": "stock actual: {{stock}}",
+    "countedStockPlaceholder": "Stock real contado",
+    "reasonPlaceholder": "Motivo (ej: conteo físico)",
+    "notePlaceholder": "Nota",
+    "register": "Registrar ajuste",
+    "difference": "Diferencia: {{value}}",
+    "noResults": "Sin ajustes registrados"
+  },
+  "adjustmentFilters": {
+    "allProducts": "Todos los productos",
+    "from": "Desde",
+    "to": "Hasta"
+  },
+  "users": {
+    "title": "Usuarios",
+    "create": "Crear",
+    "namePlaceholder": "Nombre (3-30)",
+    "emailPlaceholder": "Email",
+    "passwordPlaceholder": "Contraseña (mín. 6)",
+    "repeatPasswordPlaceholder": "Repetir contraseña",
+    "admin": "Administrador",
+    "roleAdmin": "Admin",
+    "roleUser": "Usuario",
+    "you": "(vos)",
+    "confirmDeactivate": "¿Desactivar a {{name}}?"
+  },
+  "userFilters": {
+    "namePlaceholder": "Nombre",
+    "emailPlaceholder": "Email",
+    "allRoles": "Todos los roles",
+    "admins": "Administradores",
+    "regularUsers": "Usuarios",
+    "active": "Activos",
+    "inactive": "Inactivos",
+    "all": "Todos",
+    "noSort": "Sin orden",
+    "nameAsc": "Nombre (A-Z)",
+    "nameDesc": "Nombre (Z-A)",
+    "emailAsc": "Email (A-Z)",
+    "emailDesc": "Email (Z-A)"
+  },
+  "account": {
+    "title": "Mi cuenta",
+    "changePhoto": "Cambiar foto",
+    "uploading": "Subiendo...",
+    "name": "Nombre",
+    "email": "Email",
+    "role": "Rol",
+    "roleAdmin": "Administrador",
+    "roleUser": "Usuario",
+    "changePassword": "Cambiar contraseña",
+    "currentPassword": "Contraseña actual",
+    "newPassword": "Nueva contraseña (mín. 6)",
+    "repeatNewPassword": "Repetir nueva contraseña",
+    "passwordUpdated": "Contraseña actualizada.",
+    "updatePassword": "Actualizar contraseña",
+    "updating": "Guardando..."
+  },
+  "errorBoundary": {
+    "title": "Algo salió mal",
+    "subtitle": "Recargá la página para volver a intentar.",
+    "reload": "Recargar"
+  },
+  "toasts": {
+    "productCreated": "Producto creado",
+    "productUpdated": "Producto actualizado",
+    "productDeactivated": "Producto desactivado",
+    "movementIn": "Entrada registrada",
+    "movementOut": "Salida registrada",
+    "adjustmentRegistered": "Ajuste registrado",
+    "userCreated": "Usuario creado",
+    "userUpdated": "Usuario actualizado",
+    "userDeactivated": "Usuario desactivado",
+    "userReactivated": "Usuario reactivado"
+  },
+  "errors": {
+    "fileRead": "No se pudo leer el archivo",
+    "invalidImage": "El archivo no es una imagen válida",
+    "imageProcessing": "No se pudo procesar la imagen"
+  },
+  "language": {
+    "label": "Idioma",
+    "en": "Inglés",
+    "es": "Español"
+  }
+}

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import type { AdjustmentFilters as Filters } from "../types/types";
 import { useProducts } from "../hooks/useProducts";
 import { useAdjustments, useRegisterAdjustment } from "../hooks/useAdjustments";
@@ -7,6 +8,7 @@ import { AdjustmentFilters } from "./AdjustmentFilters";
 const inputClass = "rounded-md border border-gray-300 px-3 py-2 text-sm";
 
 const RegisterAdjustmentForm = () => {
+  const { t } = useTranslation();
   const { data: products } = useProducts({ status: "active", limit: 100 });
   const [productUuid, setProductUuid] = useState("");
   const [newStock, setNewStock] = useState("");
@@ -50,17 +52,18 @@ const RegisterAdjustmentForm = () => {
           required
           className={`${inputClass} flex-1`}
         >
-          <option value="">Elegir producto...</option>
+          <option value="">{t("adjustments.chooseProduct")}</option>
           {products?.data.map((product) => (
             <option key={product.uuid} value={product.uuid}>
-              {product.name} (stock actual: {product.stock})
+              {product.name} (
+              {t("adjustments.currentStock", { stock: product.stock })})
             </option>
           ))}
         </select>
         <input
           value={newStock}
           onChange={(e) => setNewStock(e.target.value)}
-          placeholder="Stock real contado"
+          placeholder={t("adjustments.countedStockPlaceholder")}
           type="number"
           min={0}
           required
@@ -71,13 +74,13 @@ const RegisterAdjustmentForm = () => {
         <input
           value={reason}
           onChange={(e) => setReason(e.target.value)}
-          placeholder="Motivo (ej: conteo físico)"
+          placeholder={t("adjustments.reasonPlaceholder")}
           className={`${inputClass} flex-1`}
         />
         <input
           value={note}
           onChange={(e) => setNote(e.target.value)}
-          placeholder="Nota"
+          placeholder={t("adjustments.notePlaceholder")}
           className={`${inputClass} flex-1`}
         />
         <button
@@ -85,17 +88,15 @@ const RegisterAdjustmentForm = () => {
           disabled={registerAdjustment.isPending || !productUuid}
           className="rounded-md bg-gray-900 px-4 py-2 text-sm font-medium text-white disabled:opacity-50"
         >
-          Registrar ajuste
+          {t("adjustments.register")}
         </button>
       </div>
 
       {selectedProduct && newStock !== "" && (
         <p className="text-sm text-gray-500">
-          Diferencia:{" "}
-          <span className="font-semibold text-gray-700">
-            {Number(newStock) - selectedProduct.stock > 0 ? "+" : ""}
-            {Number(newStock) - selectedProduct.stock}
-          </span>
+          {t("adjustments.difference", {
+            value: `${Number(newStock) - selectedProduct.stock > 0 ? "+" : ""}${Number(newStock) - selectedProduct.stock}`,
+          })}
         </p>
       )}
 
@@ -111,6 +112,7 @@ const RegisterAdjustmentForm = () => {
 const initialFilters: Filters = { page: 1, limit: 10 };
 
 export const Adjustments = () => {
+  const { t, i18n } = useTranslation();
   const [filters, setFilters] = useState<Filters>(initialFilters);
   const { data: page, isLoading, error } = useAdjustments(filters);
 
@@ -125,16 +127,16 @@ export const Adjustments = () => {
   return (
     <>
       <h1 className="mb-1 text-2xl font-bold text-gray-900">
-        Ajustes de inventario
+        {t("adjustments.title")}
       </h1>
-      <p className="mb-4 text-sm text-gray-500">
-        Corregí el stock al valor real tras un conteo físico.
-      </p>
+      <p className="mb-4 text-sm text-gray-500">{t("adjustments.subtitle")}</p>
 
       <RegisterAdjustmentForm />
       <AdjustmentFilters onChange={handleFilterChange} />
 
-      {isLoading && <p className="text-center text-gray-500">Cargando...</p>}
+      {isLoading && (
+        <p className="text-center text-gray-500">{t("common.loading")}</p>
+      )}
       {error && <p className="text-center text-red-600">{error.message}</p>}
 
       {page && (
@@ -144,7 +146,9 @@ export const Adjustments = () => {
               <li key={adjustment.uuid} className="px-4 py-3 text-sm">
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
                   <span className="w-32 shrink-0 text-gray-500">
-                    {new Date(adjustment.createdAt).toLocaleString("es-AR")}
+                    {new Date(adjustment.createdAt).toLocaleString(
+                      i18n.language === "es" ? "es-AR" : "en-US",
+                    )}
                   </span>
                   <span className="flex-1 font-medium text-gray-800">
                     {adjustment.product.name}
@@ -180,7 +184,7 @@ export const Adjustments = () => {
 
           {page.data.length === 0 && (
             <p className="mt-4 text-center text-gray-500">
-              Sin ajustes registrados
+              {t("adjustments.noResults")}
             </p>
           )}
 
@@ -191,17 +195,20 @@ export const Adjustments = () => {
                 disabled={page.page <= 1}
                 className="rounded-md border border-gray-300 px-3 py-1.5 font-medium text-gray-700 hover:bg-gray-100 disabled:opacity-50"
               >
-                Anterior
+                {t("common.previous")}
               </button>
               <span className="text-gray-500">
-                Página {page.page} de {page.totalPages}
+                {t("common.pageOf", {
+                  page: page.page,
+                  totalPages: page.totalPages,
+                })}
               </span>
               <button
                 onClick={() => goToPage(page.page + 1)}
                 disabled={page.page >= page.totalPages}
                 className="rounded-md border border-gray-300 px-3 py-1.5 font-medium text-gray-700 hover:bg-gray-100 disabled:opacity-50"
               >
-                Siguiente
+                {t("common.next")}
               </button>
             </div>
           )}

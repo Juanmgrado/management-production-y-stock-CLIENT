@@ -4,6 +4,7 @@ import {
   useQuery,
   useQueryClient,
 } from "@tanstack/react-query";
+import { useTranslation } from "react-i18next";
 import {
   createProduct,
   deleteProduct,
@@ -25,13 +26,14 @@ export const useProducts = (filters: ProductFilters = {}) =>
     placeholderData: keepPreviousData,
   });
 
-const useProductMutationCallbacks = (message: string) => {
+const useProductMutationCallbacks = (messageKey: string) => {
   const queryClient = useQueryClient();
   const { addToast } = useToast();
+  const { t } = useTranslation();
   return {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: productsKey });
-      addToast(message);
+      addToast(t(messageKey));
     },
   };
 };
@@ -39,18 +41,18 @@ const useProductMutationCallbacks = (message: string) => {
 export const useCreateProduct = () =>
   useMutation({
     mutationFn: (input: CreateProductInput) => createProduct(input),
-    ...useProductMutationCallbacks("Producto creado"),
+    ...useProductMutationCallbacks("toasts.productCreated"),
   });
 
 export const useUpdateProduct = () =>
   useMutation({
     mutationFn: (vars: { uuid: string; input: UpdateProductInput }) =>
       updateProduct(vars.uuid, vars.input),
-    ...useProductMutationCallbacks("Producto actualizado"),
+    ...useProductMutationCallbacks("toasts.productUpdated"),
   });
 
 export const useDeleteProduct = () =>
   useMutation({
     mutationFn: (uuid: string) => deleteProduct(uuid),
-    ...useProductMutationCallbacks("Producto desactivado"),
+    ...useProductMutationCallbacks("toasts.productDeactivated"),
   });
