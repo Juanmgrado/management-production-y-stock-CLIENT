@@ -1,0 +1,172 @@
+{
+  "common": {
+    "loading": "Loading...",
+    "noResults": "No results",
+    "filter": "Filter",
+    "clear": "Clear",
+    "previous": "Previous",
+    "next": "Next",
+    "pageOf": "Page {{page}} of {{totalPages}}",
+    "edit": "Edit",
+    "save": "Save",
+    "cancel": "Cancel",
+    "deactivate": "Deactivate",
+    "reactivate": "Reactivate",
+    "inactive": "Inactive",
+    "unknownError": "Unknown error"
+  },
+  "nav": {
+    "home": "Home",
+    "products": "Products",
+    "movements": "Movements",
+    "adjustments": "Adjustments",
+    "users": "Users",
+    "logout": "Log out",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu"
+  },
+  "login": {
+    "title": "Sign in",
+    "subtitle": "Production & stock management",
+    "email": "Email",
+    "password": "Password",
+    "rememberMe": "Remember session",
+    "submit": "Sign in",
+    "submitting": "Signing in...",
+    "clear": "Clear"
+  },
+  "home": {
+    "greeting": "Hi, {{name}}",
+    "subtitle": "Overview",
+    "activeProducts": "Active products",
+    "lowStock": "Low stock (≤ {{threshold}})",
+    "movementsRegistered": "Movements registered",
+    "activeUsers": "Active users"
+  },
+  "products": {
+    "title": "Products",
+    "namePlaceholder": "Name (5-30 characters)",
+    "stockPlaceholder": "Stock",
+    "add": "Add",
+    "confirmDeactivate": "Deactivate \"{{name}}\"?",
+    "createdBy": "Created by {{name}}"
+  },
+  "productFilters": {
+    "minStock": "Min. stock",
+    "maxStock": "Max. stock",
+    "active": "Active",
+    "inactive": "Inactive",
+    "all": "All",
+    "noSort": "No sorting",
+    "nameAsc": "Name (A-Z)",
+    "nameDesc": "Name (Z-A)",
+    "stockAsc": "Stock (lowest first)",
+    "stockDesc": "Stock (highest first)"
+  },
+  "stock": {
+    "in": "In",
+    "out": "Out"
+  },
+  "movements": {
+    "title": "Stock movements",
+    "noResults": "No movements registered",
+    "quantityUnset": "—"
+  },
+  "movementFilters": {
+    "allProducts": "All products",
+    "allTypes": "In and out",
+    "in": "In",
+    "out": "Out",
+    "from": "From",
+    "to": "To"
+  },
+  "adjustments": {
+    "title": "Inventory adjustments",
+    "subtitle": "Correct a product's stock to the counted value.",
+    "chooseProduct": "Choose a product...",
+    "currentStock": "current stock: {{stock}}",
+    "countedStockPlaceholder": "Counted stock",
+    "reasonPlaceholder": "Reason (e.g. physical count)",
+    "notePlaceholder": "Note",
+    "register": "Register adjustment",
+    "difference": "Difference: {{value}}",
+    "noResults": "No adjustments registered"
+  },
+  "adjustmentFilters": {
+    "allProducts": "All products",
+    "from": "From",
+    "to": "To"
+  },
+  "users": {
+    "title": "Users",
+    "create": "Create",
+    "namePlaceholder": "Name (3-30)",
+    "emailPlaceholder": "Email",
+    "passwordPlaceholder": "Password (min. 6)",
+    "repeatPasswordPlaceholder": "Repeat password",
+    "admin": "Administrator",
+    "roleAdmin": "Admin",
+    "roleUser": "User",
+    "you": "(you)",
+    "confirmDeactivate": "Deactivate {{name}}?"
+  },
+  "userFilters": {
+    "namePlaceholder": "Name",
+    "emailPlaceholder": "Email",
+    "allRoles": "All roles",
+    "admins": "Administrators",
+    "regularUsers": "Users",
+    "active": "Active",
+    "inactive": "Inactive",
+    "all": "All",
+    "noSort": "No sorting",
+    "nameAsc": "Name (A-Z)",
+    "nameDesc": "Name (Z-A)",
+    "emailAsc": "Email (A-Z)",
+    "emailDesc": "Email (Z-A)"
+  },
+  "account": {
+    "title": "My account",
+    "changePhoto": "Change photo",
+    "uploading": "Uploading...",
+    "name": "Name",
+    "email": "Email",
+    "role": "Role",
+    "roleAdmin": "Administrator",
+    "roleUser": "User",
+    "changePassword": "Change password",
+    "currentPassword": "Current password",
+    "newPassword": "New password (min. 6)",
+    "repeatNewPassword": "Repeat new password",
+    "passwordUpdated": "Password updated.",
+    "updatePassword": "Update password",
+    "updating": "Saving..."
+  },
+  "errorBoundary": {
+    "title": "Something went wrong",
+    "subtitle": "Reload the page to try again.",
+    "reload": "Reload"
+  },
+  "toasts": {
+    "productCreated": "Product created",
+    "productUpdated": "Product updated",
+    "productDeactivated": "Product deactivated",
+    "movementIn": "Stock in registered",
+    "movementOut": "Stock out registered",
+    "adjustmentRegistered": "Adjustment registered",
+    "userCreated": "User created",
+    "userUpdated": "User updated",
+    "userDeactivated": "User deactivated",
+    "userReactivated": "User reactivated"
+  },
+  "errors": {
+    "fileRead": "Could not read the file",
+    "invalidImage": "The file is not a valid image",
+    "imageProcessing": "Could not process the image"
+  },
+  "language": {
+    "label": "Language",
+    "en": "English",
+    "es": "Spanish"
+  }
+}

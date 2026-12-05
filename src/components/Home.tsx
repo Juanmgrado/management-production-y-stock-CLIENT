@@ -1,4 +1,5 @@
 import { Link } from "react-router";
+import { useTranslation } from "react-i18next";
 import { useAuth } from "../context/useAuth";
 import { useProducts } from "../hooks/useProducts";
 import { useMovements } from "../hooks/useMovements";
@@ -32,6 +33,7 @@ const StatCard = ({
 );
 
 export const Home = () => {
+  const { t } = useTranslation();
   const { user } = useAuth();
   const isAdmin = !!user?.isAdmin;
 
@@ -47,30 +49,30 @@ export const Home = () => {
   return (
     <>
       <h1 className="mb-1 text-2xl font-bold text-gray-900">
-        Hola, {user?.name}
+        {t("home.greeting", { name: user?.name })}
       </h1>
-      <p className="mb-6 text-sm text-gray-500">Resumen general</p>
+      <p className="mb-6 text-sm text-gray-500">{t("home.subtitle")}</p>
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         <StatCard
-          label="Productos activos"
+          label={t("home.activeProducts")}
           value={activeProducts.data?.total}
           to="/products"
         />
         <StatCard
-          label={`Bajo stock (≤ ${LOW_STOCK_THRESHOLD})`}
+          label={t("home.lowStock", { threshold: LOW_STOCK_THRESHOLD })}
           value={lowStock.data?.total}
           to="/products"
           accent={(lowStock.data?.total ?? 0) > 0}
         />
         <StatCard
-          label="Movimientos registrados"
+          label={t("home.movementsRegistered")}
           value={movements.data?.total}
           to="/movements"
         />
         {isAdmin && (
           <StatCard
-            label="Usuarios activos"
+            label={t("home.activeUsers")}
             value={users.data?.total}
             to="/users"
           />

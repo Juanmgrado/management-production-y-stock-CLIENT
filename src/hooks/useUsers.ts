@@ -4,6 +4,7 @@ import {
   useQuery,
   useQueryClient,
 } from "@tanstack/react-query";
+import { useTranslation } from "react-i18next";
 import {
   createUser,
   deleteUser,
@@ -23,15 +24,16 @@ export const useUsers = (filters: UserFilters = {}, enabled = true) =>
     enabled,
   });
 
-const useUserMutationCallbacks = (message: string) => {
+const useUserMutationCallbacks = (messageKey: string) => {
   const queryClient = useQueryClient();
   const { addToast } = useToast();
+  const { t } = useTranslation();
   return {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: usersKey });
       // an admin can edit their own row, so keep the session in sync too
       queryClient.invalidateQueries({ queryKey: authMeKey });
-      addToast(message);
+      addToast(t(messageKey));
     },
   };
 };
@@ -39,24 +41,24 @@ const useUserMutationCallbacks = (message: string) => {
 export const useCreateUser = () =>
   useMutation({
     mutationFn: (input: CreateUserInput) => createUser(input),
-    ...useUserMutationCallbacks("Usuario creado"),
+    ...useUserMutationCallbacks("toasts.userCreated"),
   });
 
 export const useUpdateUser = () =>
   useMutation({
     mutationFn: (vars: { uuid: string; input: UpdateUserInput }) =>
       updateUser(vars.uuid, vars.input),
-    ...useUserMutationCallbacks("Usuario actualizado"),
+    ...useUserMutationCallbacks("toasts.userUpdated"),
   });
 
 export const useDeleteUser = () =>
   useMutation({
     mutationFn: (uuid: string) => deleteUser(uuid),
-    ...useUserMutationCallbacks("Usuario desactivado"),
+    ...useUserMutationCallbacks("toasts.userDeactivated"),
   });
 
 export const useReactivateUser = () =>
   useMutation({
     mutationFn: (uuid: string) => reactivateUser(uuid),
-    ...useUserMutationCallbacks("Usuario reactivado"),
+    ...useUserMutationCallbacks("toasts.userReactivated"),
   });

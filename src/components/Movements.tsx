@@ -1,18 +1,20 @@
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import type { MovementFilters as Filters } from "../types/types";
 import { useMovements } from "../hooks/useMovements";
 import { MovementFilters } from "./MovementFilters";
 
-const dateFormatter = new Intl.DateTimeFormat("es-AR", {
-  dateStyle: "short",
-  timeStyle: "short",
-});
-
 const initialFilters: Filters = { page: 1, limit: 10 };
 
 export const Movements = () => {
+  const { t, i18n } = useTranslation();
   const [filters, setFilters] = useState<Filters>(initialFilters);
   const { data: page, isLoading, error } = useMovements(filters);
+
+  const dateFormatter = new Intl.DateTimeFormat(
+    i18n.language === "es" ? "es-AR" : "en-US",
+    { dateStyle: "short", timeStyle: "short" },
+  );
 
   const handleFilterChange = (next: Filters) => {
     setFilters({ ...initialFilters, ...next, page: 1 });
@@ -25,11 +27,13 @@ export const Movements = () => {
   return (
     <>
       <h1 className="mb-4 text-2xl font-bold text-gray-900">
-        Movimientos de stock
+        {t("movements.title")}
       </h1>
       <MovementFilters onChange={handleFilterChange} />
 
-      {isLoading && <p className="text-center text-gray-500">Cargando...</p>}
+      {isLoading && (
+        <p className="text-center text-gray-500">{t("common.loading")}</p>
+      )}
       {error && <p className="text-center text-red-600">{error.message}</p>}
 
       {page && (
@@ -53,14 +57,16 @@ export const Movements = () => {
                       : "bg-red-100 text-red-700"
                   }`}
                 >
-                  {movement.typeMovement === "IN" ? "Entrada" : "Salida"}
+                  {movement.typeMovement === "IN"
+                    ? t("stock.in")
+                    : t("stock.out")}
                 </span>
                 <span className="w-16 text-right font-semibold text-gray-700">
                   {movement.typeMovement === "IN" ? "+" : "-"}
                   {movement.quantity}
                 </span>
                 <span className="w-32 shrink-0 text-gray-500">
-                  {movement.user?.name ?? "—"}
+                  {movement.user?.name ?? t("movements.quantityUnset")}
                 </span>
                 {movement.note && movement.note !== "No note" && (
                   <span className="w-full text-gray-400">{movement.note}</span>
@@ -71,7 +77,7 @@ export const Movements = () => {
 
           {page.data.length === 0 && (
             <p className="mt-4 text-center text-gray-500">
-              Sin movimientos registrados
+              {t("movements.noResults")}
             </p>
           )}
 
@@ -82,17 +88,20 @@ export const Movements = () => {
                 disabled={page.page <= 1}
                 className="rounded-md border border-gray-300 px-3 py-1.5 font-medium text-gray-700 hover:bg-gray-100 disabled:opacity-50"
               >
-                Anterior
+                {t("common.previous")}
               </button>
               <span className="text-gray-500">
-                Página {page.page} de {page.totalPages}
+                {t("common.pageOf", {
+                  page: page.page,
+                  totalPages: page.totalPages,
+                })}
               </span>
               <button
                 onClick={() => goToPage(page.page + 1)}
                 disabled={page.page >= page.totalPages}
                 className="rounded-md border border-gray-300 px-3 py-1.5 font-medium text-gray-700 hover:bg-gray-100 disabled:opacity-50"
               >
-                Siguiente
+                {t("common.next")}
               </button>
             </div>
           )}

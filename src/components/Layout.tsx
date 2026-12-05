@@ -1,8 +1,10 @@
 import { useState } from "react";
 import { NavLink, Outlet } from "react-router";
+import { useTranslation } from "react-i18next";
 import { useAuth } from "../context/useAuth";
 import { useLogout } from "../hooks/useLogout";
 import { Avatar } from "./Avatar";
+import { LanguageSwitcher } from "./LanguageSwitcher";
 
 const linkClass = ({ isActive }: { isActive: boolean }) =>
   `px-3 py-2 text-sm font-medium ${
@@ -10,6 +12,7 @@ const linkClass = ({ isActive }: { isActive: boolean }) =>
   }`;
 
 export const Layout = () => {
+  const { t } = useTranslation();
   const { user } = useAuth();
   const logout = useLogout();
   const [menuOpen, setMenuOpen] = useState(false);
@@ -18,21 +21,21 @@ export const Layout = () => {
   const links = (
     <>
       <NavLink to="/home" className={linkClass} onClick={closeMenu}>
-        Inicio
+        {t("nav.home")}
       </NavLink>
       <NavLink to="/products" className={linkClass} onClick={closeMenu}>
-        Productos
+        {t("nav.products")}
       </NavLink>
       <NavLink to="/movements" className={linkClass} onClick={closeMenu}>
-        Movimientos
+        {t("nav.movements")}
       </NavLink>
       {user?.isAdmin && (
         <>
           <NavLink to="/adjustments" className={linkClass} onClick={closeMenu}>
-            Ajustes
+            {t("nav.adjustments")}
           </NavLink>
           <NavLink to="/users" className={linkClass} onClick={closeMenu}>
-            Usuarios
+            {t("nav.users")}
           </NavLink>
         </>
       )}
@@ -47,7 +50,7 @@ export const Layout = () => {
 
           <button
             onClick={() => setMenuOpen((open) => !open)}
-            aria-label={menuOpen ? "Cerrar menú" : "Abrir menú"}
+            aria-label={menuOpen ? t("nav.closeMenu") : t("nav.openMenu")}
             aria-expanded={menuOpen}
             className="rounded-md p-2 text-gray-500 hover:bg-gray-100 md:hidden"
           >
@@ -92,11 +95,12 @@ export const Layout = () => {
               <Avatar user={user} size={24} />
               {user?.email}
             </NavLink>
+            <LanguageSwitcher />
             <button
               onClick={logout}
               className="rounded-md border border-gray-300 px-3 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-100"
             >
-              Cerrar sesión
+              {t("nav.logout")}
             </button>
           </div>
         </div>
@@ -113,16 +117,17 @@ export const Layout = () => {
                 <Avatar user={user} size={24} />
                 {user?.email}
               </NavLink>
-              <button
-                onClick={() => {
-                  closeMenu();
-                  logout();
-                }}
-                className="rounded-md border border-gray-300 px-3 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-100"
-              >
-                Cerrar sesión
-              </button>
+              <LanguageSwitcher />
             </div>
+            <button
+              onClick={() => {
+                closeMenu();
+                logout();
+              }}
+              className="mt-3 w-full rounded-md border border-gray-300 px-3 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-100"
+            >
+              {t("nav.logout")}
+            </button>
           </div>
         )}
       </header>

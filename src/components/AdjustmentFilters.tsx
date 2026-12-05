@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import type { AdjustmentFilters as Filters } from "../types/types";
 import { useProducts } from "../hooks/useProducts";
 
@@ -9,6 +10,7 @@ export const AdjustmentFilters = ({
 }: {
   onChange: (filters: Filters) => void;
 }) => {
+  const { t } = useTranslation();
   const { data: products } = useProducts({ status: "all", limit: 100 });
   const [productUuid, setProductUuid] = useState("");
   const [startDate, setStartDate] = useState("");
@@ -37,7 +39,7 @@ export const AdjustmentFilters = ({
         onChange={(e) => setProductUuid(e.target.value)}
         className={`${fieldClass} flex-1`}
       >
-        <option value="">Todos los productos</option>
+        <option value="">{t("adjustmentFilters.allProducts")}</option>
         {products?.data.map((product) => (
           <option key={product.uuid} value={product.uuid}>
             {product.name}
@@ -45,7 +47,7 @@ export const AdjustmentFilters = ({
         ))}
       </select>
       <label className="flex flex-col text-xs text-gray-500">
-        Desde
+        {t("adjustmentFilters.from")}
         <input
           type="date"
           value={startDate}
@@ -54,7 +56,7 @@ export const AdjustmentFilters = ({
         />
       </label>
       <label className="flex flex-col text-xs text-gray-500">
-        Hasta
+        {t("adjustmentFilters.to")}
         <input
           type="date"
           value={endDate}
@@ -66,14 +68,14 @@ export const AdjustmentFilters = ({
         type="submit"
         className="rounded-md border border-gray-300 px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-100"
       >
-        Filtrar
+        {t("common.filter")}
       </button>
       <button
         type="button"
         onClick={clear}
         className="px-3 py-2 text-sm text-gray-500 hover:text-gray-900"
       >
-        Limpiar
+        {t("common.clear")}
       </button>
     </form>
   );

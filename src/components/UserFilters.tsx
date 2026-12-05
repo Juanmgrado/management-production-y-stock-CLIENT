@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import type {
   ProductStatus,
   SortOrder,
@@ -9,24 +10,25 @@ import type {
 
 const fieldClass = "rounded-md border border-gray-300 px-3 py-2 text-sm";
 
-const SORT_OPTIONS: { value: string; label: string }[] = [
-  { value: "", label: "Sin orden" },
-  { value: "name-ASC", label: "Nombre (A-Z)" },
-  { value: "name-DESC", label: "Nombre (Z-A)" },
-  { value: "email-ASC", label: "Email (A-Z)" },
-  { value: "email-DESC", label: "Email (Z-A)" },
-];
-
 export const UserFilters = ({
   onChange,
 }: {
   onChange: (filters: Filters) => void;
 }) => {
+  const { t } = useTranslation();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [role, setRole] = useState<UserRole>("all");
   const [status, setStatus] = useState<ProductStatus>("active");
   const [sort, setSort] = useState("");
+
+  const sortOptions = [
+    { value: "", label: t("userFilters.noSort") },
+    { value: "name-ASC", label: t("userFilters.nameAsc") },
+    { value: "name-DESC", label: t("userFilters.nameDesc") },
+    { value: "email-ASC", label: t("userFilters.emailAsc") },
+    { value: "email-DESC", label: t("userFilters.emailDesc") },
+  ];
 
   const apply = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -55,13 +57,13 @@ export const UserFilters = ({
       <input
         value={name}
         onChange={(e) => setName(e.target.value)}
-        placeholder="Nombre"
+        placeholder={t("userFilters.namePlaceholder")}
         className={`${fieldClass} flex-1`}
       />
       <input
         value={email}
         onChange={(e) => setEmail(e.target.value)}
-        placeholder="Email"
+        placeholder={t("userFilters.emailPlaceholder")}
         className={`${fieldClass} flex-1`}
       />
       <select
@@ -69,25 +71,25 @@ export const UserFilters = ({
         onChange={(e) => setRole(e.target.value as UserRole)}
         className={fieldClass}
       >
-        <option value="all">Todos los roles</option>
-        <option value="admin">Administradores</option>
-        <option value="user">Usuarios</option>
+        <option value="all">{t("userFilters.allRoles")}</option>
+        <option value="admin">{t("userFilters.admins")}</option>
+        <option value="user">{t("userFilters.regularUsers")}</option>
       </select>
       <select
         value={status}
         onChange={(e) => setStatus(e.target.value as ProductStatus)}
         className={fieldClass}
       >
-        <option value="active">Activos</option>
-        <option value="inactive">Inactivos</option>
-        <option value="all">Todos</option>
+        <option value="active">{t("userFilters.active")}</option>
+        <option value="inactive">{t("userFilters.inactive")}</option>
+        <option value="all">{t("userFilters.all")}</option>
       </select>
       <select
         value={sort}
         onChange={(e) => setSort(e.target.value)}
         className={fieldClass}
       >
-        {SORT_OPTIONS.map((option) => (
+        {sortOptions.map((option) => (
           <option key={option.value} value={option.value}>
             {option.label}
           </option>
@@ -97,14 +99,14 @@ export const UserFilters = ({
         type="submit"
         className="rounded-md border border-gray-300 px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-100"
       >
-        Filtrar
+        {t("common.filter")}
       </button>
       <button
         type="button"
         onClick={clear}
         className="px-3 py-2 text-sm text-gray-500 hover:text-gray-900"
       >
-        Limpiar
+        {t("common.clear")}
       </button>
     </form>
   );

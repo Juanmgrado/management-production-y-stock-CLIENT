@@ -4,11 +4,11 @@ export const resizeImageToDataUrl = (file: File): Promise<string> =>
   new Promise((resolve, reject) => {
     const reader = new FileReader();
 
-    reader.onerror = () => reject(new Error("No se pudo leer el archivo"));
+    reader.onerror = () => reject(new Error("file-read-error"));
     reader.onload = () => {
       const img = new Image();
 
-      img.onerror = () => reject(new Error("El archivo no es una imagen válida"));
+      img.onerror = () => reject(new Error("invalid-image"));
       img.onload = () => {
         const canvas = document.createElement("canvas");
         canvas.width = AVATAR_SIZE;
@@ -16,7 +16,7 @@ export const resizeImageToDataUrl = (file: File): Promise<string> =>
 
         const ctx = canvas.getContext("2d");
         if (!ctx) {
-          reject(new Error("No se pudo procesar la imagen"));
+          reject(new Error("image-processing-error"));
           return;
         }
 
